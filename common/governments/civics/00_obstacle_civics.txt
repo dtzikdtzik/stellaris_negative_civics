@@ -1,0 +1,571 @@
+#civic_example = {
+#	playable = {}									# AND trigger, no scope; use this to prevent the civic from being selectable by the player (UI)
+#	potential = {}									# requirements list, see ../readme_requirements.txt
+#	possible = {}									# requirements list, see ../readme_requirements.txt
+#	pickable_at_start = yes / no					# default: yes
+#	modification = {								# ( modification = yes/no) | Can be a set of two triggers:
+#		moddable_conditions_custom_tooltip = loc	# Used for localizaton when add or remove is not set but the other one is (replaces CIVIC_NOT_MODDABLE)
+#		add = {}									# add to check if can be added later under certain conditions
+#		remove = {}									# remove to check if can be removed later under certain conditions
+#	}
+#
+#													# default: yes, set to no to prevent adding or removing this after creation of the empire
+#	custom_tooltip_with_modifiers = ...				# Appends localization key to the end of auto-generated modifier effect text.
+#
+#	random_weight = { base = 5 }					# scriptable weight for randomizing a civic
+#													# Note: If omitted, a default weight of 1 is used
+#													# Also note: after game start, AI selection of new civics uses the below weight instead
+#
+#	ai_weight = { base = 5 }						# scriptable weight for AI picking civics in-game (when unlocking a new slot).
+#													# Note: If omitted, a default weight of 1 is used. Not needed when "modification = no"
+#
+#	modifier = {}									# modifier added to the country if the civic is selected and valid
+#	hide_modifiers = yes / no						# default: no; if yes will hide the modifiers from the origin/civic tooltip.
+#	can_build_ruler_ship = yes / no					# default: no
+#	traits = { trait = ... }						# default: empty; trait set to enforce on the primary species. They cannot be removed, but more can be added if points/picks permit
+#	soft_traits = { trait = ... }					# ORIGIN EXCLUSIVE; default: empty; same as above, except these can be removed without making the government invalid.
+#	has_secondary_species = {						# default: none; if present, will enable secondary species customization in empire designer and will create secondary species & pops at galaxy generation time (see empire_init_create_capital_secondary_pops)
+#		traits = { trait = ... }					# default: empty; trait set to enforce on the secondary species. They cannot be removed, but more can be added if points/picks permit
+#	}
+#	is_origin = yes / no							# default: no, set to yes if civic should be treated as an Origin
+#	description = LOC_KEY							# Custom text that will appear under the "Effects" heading.
+#	negative_description = LOC_KEY					# Custom text that will appear under the "Penalties" heading.
+#   alternate_civic_version = civic_key				# Key of the civic that will try to replace the current one during a government reform if the current civic is locked (ex: corporate version of the civic that will replace it when attempting to reform to Megacorporation)
+#													# Note: if no replacement civic is indicated, it fallback to non-moddable civics behaviour, i.e. you can't change authority
+#
+#	swap_type = {									# triggered name, desc, custom desc and modifiers
+#		name = ...
+#		description = ...
+#		negative_description = ...
+#		trigger = {
+#			...
+#		}
+#		modifier = {								# modifier that is applied to the country when triggers are evaluated as true
+#			...
+#		}
+#	}
+#	ai_playable = {}								# Similar to "playable", for AI
+#	blocks_random_machine_empire_generation	= yes	# ORIGIN EXCLUSIVE: Makes sure that random empire creation does not create invalid combinations with individualistic machines. Defaults to yes. Required for all origins that should be blocked by individualist machines.
+#}
+
+
+civic_recent_military_coup = {
+
+
+
+civic_revolutionary_purges = {
+	modifier = {
+		country_official_cap_add = -2
+		country_scientist_cap_add = -2
+		country_leader_pool_size = -2
+	}
+}
+
+civic_perplexingly_convoluted_bureaucracy = {
+
+	modifier = {
+		country_government_civic_points_add = 2
+		planet_bureaucrats_stability_produces_add = -1
+	}
+}
+
+
+
+civic_corrupt_guilds = {
+	modifier = {
+		country_government_civic_points_add = 2
+		## trader jobs make crime??
+	}
+}
+
+civic_undead_infestation = {
+	modifier = {
+		country_government_civic_points_add = 2
+		planet_crime_add = 5
+		## more crime
+		## swap criminals for zombie horde jobs, hurting stability and pop growth and potentially spawning hostile armies
+	}
+
+}
+
+civic_deathly_cult = {
+	modifier = {
+		country_government_civic_points_add = 2
+		## the people demand sacrifices
+		## you get sacrificial edicts but instead of benefits they merely pacify ur unhappy subjects and alleviate the debuffs
+
+	}
+}
+
+civic_rampant_hedonism = {
+	modifier = {
+		country_government_civic_points_add = 2
+		## hedonists but worse
+	}
+}
+
+civic_marine_exploitation = {
+	modifier = {
+
+	}
+}
+
+civic_pompous_diplomacy = {
+	modifier = {
+		country_government_civic_points_add = 2
+		envoys_add = -1
+		envoy_improve_relations_mult = -0.33
+
+	}
+}
+
+civic_ravaging_industrialisation = {
+	modifier = {
+		country_government_civic_points_add = 2
+		
+		## industrial districts hurt habitability
+	}
+}
+
+civic_reluctant_explorers = {
+	modifier = {
+		country_government_civic_points_add = 2
+		ship_anomaly_generation_chance_mult = -0.33
+		science_ship_survey_speed = -0.33
+	}
+}
+
+civic_stunted_genetics = {
+	modifier = {
+		country_government_civic_points_add = 2
+		BIOLOGICAL_species_trait_points_add	= -1
+		BIOLOGICAL_species_trait_picks_add = -1
+	}
+}
+
+#civic_territorial
+
+civic_archives_lost = {
+	##library of alexandria style
+}
+
+civic_paranoid_surveillance_state = {
+
+}
+
+civic_oppressive_taxation = {
+	## factions produce trade or energy instead of unity
+}
+
+civic_failed_education_system = { ##privatized_education
+
+	modifier = {
+		country_government_civic_points_add = 2
+		planet_crime_mult = 0.10
+		pop_political_power = -0.10
+		pop_cat_specialist_bonus_workforce_mult = -0.05
+		country_leader_pool_size = -1
+
+		### add promotion time 
+	}
+
+	swap = { civic_civil_education }
+}
+
+civic_rigorous_censorship = {
+	modifier = {
+		country_government_civic_points_add = 2		
+		planet_amenities_mult = -0.20
+		#pop_political_power = -0.20
+		planet_crime_add = 5
+		#planet_crime_floor_add = 5
+		pop_government_ethic_attraction = 0.05
+	}
+}
+
+civic_fearful_superstitions = {
+
+	modifier = {
+		country_government_civic_points_add = 2
+		damage_vs_country_type_fallen_empire_mult = -0.33
+		damage_vs_country_type_guardian_mult = -0.33
+		damage_vs_country_type_shroud_mult = -0.33
+		damage_vs_psionic_empires_mult = -0.10
+		dangerous_tech_draw_chance_mult = -0.33
+		dangerous_tech_research_speed_mult = -0.33
+		## anything fitting will be treated as a bad omen
+	}
+}
+
+civic_scientific_atrocities = {
+
+	modifier = {
+		country_government_civic_points_add = 2
+		
+
+
+		## researchers reduce happiness and cause crime
+	}
+}
+
+civic_conspiracy_nuts = {
+}
+
+civic_anti_elitism = {
+	modifier = {
+		country_government_civic_points_add = 2
+		## pop_government_ethic_attraction = -0.25
+		country_election_cost_mult = 2
+		pop_cat_ruler_political_power = -0.33
+		pop_cat_ruler_happiness = -0.10
+	}
+}
+
+civic
+
+#civic_riddled_with_intrigue 
+civic_subversive_cabal = {
+	## add a demanding and problematic faction
+}
+
+civic_cursed = { ##branded, sinful, doomed, damned, sth expressing divine punishment
+
+}
+
+civic_grand_destiny = {
+
+}
+
+civic_ancient_territorial_disputes = {
+
+}
+
+
+
+#civic_archaic_land_inheritance
+civic_ancestral_homelands = {
+	## people are bound to their ancestral homes
+
+	modifier = {
+		country_government_civic_points_add = 2
+		planet_resettlement_unemployed_mult = -0.5
+		pop_resettlement_cost_mult = 1
+
+	}
+}
+
+civic_false_messiah = { #personality cult??
+	potential = {
+		authority = {
+			
+		}
+	}
+
+	modifier = {
+		country_government_civic_points_add = 2
+		ruler_skill_add = 1
+		pop_political_power = -0.5
+	}
+
+}
+
+civic_meddling_clergy = {
+	modifier = {
+		
+	}
+}
+
+civic_rampant_nepotism = {
+	modifier = {
+		country_government_civic_points_add = 2
+		planet_jobs_specialist_produces_mult = -0.1
+		negative_leader_traits_species = 1
+	}
+
+}
+
+civic_mandatory_drafts = { ## / excessive / 
+	### Most spacefaring civilisations have outgrown the need and usefulness of military drafts, due to a combination of
+	### automation, large population pools and the increasingly complex skillset and education for military personnel.
+	### This society has never made that transition. Their draft is especially unforgiving, and their large share
+	### of involuntary recruits will fiercely resist what they believe to be unnecessary offensive wars.
+	modifier = {
+		country_government_civic_points_add = 2
+		job_soldier_bonus_workforce_mult = -0.33
+		army_morale_mult = -0.33
+		##army_health_mult = -0.33
+		country_claim_influence_cost_mult = 1
+		country_naval_cap_mult = 0.05
+		## - ship upkeep and power
+	}
+}
+
+civic_exaggerated_military_quotas = {
+	### Before unification, this planet was dominated by large, multi-national defensive alliances. 
+	### These alliances would prescribe target numbers of military personnel and spending their constituent members had to contribute.
+	### Amidst global tensions, these targets would escalate, prompting many nations to "inflate" military spending and boost recruitment by raising salaries.
+	### The eventual planet-state inherited this obligation to maintain an oversized, overpriced military.
+	modifier = {
+		country_naval_cap_add = 30
+		army_upkeep = 0.25
+		ship_upkeep = 0.25
+	}
+}
+
+civic_privileged_warrior_caste = {
+	modifier = {
+		country_government_civic_points_add = 2
+		country_naval_cap_mult = -0.15
+		
+	}
+	## aristocrat warrior civic that replaces soldier jobs but make nobles give armies and naval cap?
+}
+
+civic_anti_intellectualism = {
+	modifier = {
+		country_scientist_cap_add = -2
+		
+	}
+}
+
+civic_archaic_feudal_system = { ##federalism
+	modifier = {
+		country_government_civic_points_add = 2
+		empire_size_colonies_mult = 1
+		empire_size_districts_mult = 0.5
+		#edicts_upkeep_mult = 0.5
+		country_official_cap_add = 2
+	}
+}
+
+civic_brutal_policing = {
+	modifier = {
+		stability = -5
+		
+
+	}
+}
+
+civic_scheming_advisors = { #plotting_advisors  ##simmering coup
+	modifier = {
+
+		leader_officials_influence_upkeep_add = 0.25
+		official_lifespan_add = -15
+	}
+}
+
+civic_high_level_corruption = {
+	modifier = {
+		leader_officials_trade_upkeep_add = 15
+		intel_encryption_add = -1
+	}
+}
+
+
+civic_
+
+civic_traumatic_past = {
+	modifier = {
+		country_government_civic_points_add = 2
+		pop_happiness = -0.10
+		country_unity_produces_mult = -0.05
+	}
+
+}
+
+civic_ravaged_ecosphere = {
+
+}
+
+civic_population_trafficking = {
+
+}
+
+civic_ignorant_isolationism = { ##/ stubborn
+	modifier = {
+		country_government_civic_points_add = 2
+		envoys_add = -2
+		intel_decryption_add = -1
+		diplomacy_cost_mult = 0.5
+	}
+	
+}
+
+civic_unregulated_personal_weaponry = {
+	modifier = {
+		country_government_civic_points_add = 2
+		planet_defense_armies_add = 2
+		army_damage_mult = 0.15
+		planet_stability_add = -5
+		planet_crime_mult = 0.35
+	}
+}
+
+civic_rigorous_population_controls = { ##overcrowding panic
+	modifier = {
+		country_government_civic_points_add = 2
+		logistic_growth_mult = -0.15
+	}
+}
+
+civic_restrictive_social_norms = { ##archaic // oppressive
+
+}
+
+civic_corrupt_admiralty = {
+
+}
+
+civic_violent_power_struggles = { #machiavellian politics // political nihilism 
+
+}
+
+civic_unchecked_corporate_hegemonies = {
+
+}
+
+civic_hypercapitalist_exploitation = {
+
+}
+
+civic_desolate_urbanization = {
+
+}
+
+civic_puppet_ruler = { ##figurehead
+	modifier = {
+		country_government_civic_points_add = 2
+		councilor_ruler_corporate_exp_gain = -0.95
+		councilor_ruler_democratic_exp_gain = -0.95
+		## etc
+	}
+}
+
+civic_depleted_mines = { ##exhausted ##unsustainable mining??
+	modifier = {
+		country_government_civic_points_add = 2
+		
+
+
+	}
+}
+
+civic_parliamential_deadlock = {
+	modifier = {
+		country_government_civic_points_add = 2
+		council_agenda_progress_speed = -0.25
+	}
+}
+
+civic_politically_divided = {
+	modifier = {
+		country_government_civic_points_add = 2
+		pop_factions_produces_mult = -0.20
+		faction_approval = -0.10
+
+	}
+
+}
+
+civic_powerful_opposition = {
+	modifier = {
+		country_government_civic_points_add = 2
+		pop_government_ethic_attraction = -0.75
+		pop_ethics_shift_speed_mult = 0.25
+	}
+}
+
+civic_excessive_construction_regulations = {
+
+	modifier = {
+		country_government_civic_points_add = 2
+		building_time_mult = 0.25
+		planet_structures_cost_mult = 0.10
+		empire_size_districts_mult = -0.10
+	}
+
+}
+
+civic_failing_infrastructure = {
+
+}
+
+civic_aesthetic_obsessions = {
+
+}
+
+civic_decadent_aristocracy = {
+	modifier = {
+		country_government_civic_points_add = 2
+		pop_politician_bonus_workforce_mult = -0.33
+		pop_cat_ruler_political_power = -0.25
+		job_noble_per_pop = 0.05
+		pop_ruler_unemployment_demotion_time_mult = 10
+		## noble conversion
+	}
+}
+
+civic_impoverished_masses = {
+	modifier = {
+		country_government_civic_points_add = 2
+		planet_civilians_unity_upkeep_add = 0.25
+		planet_civilians_trade_produces_add = -0.5
+		planet_crime_mult = 0.15
+		## or add "poverty" job?
+	}
+
+}
+
+civic_weak_authority = {
+	modifier = {
+		country_influence_produces_mult = -0.5
+	}
+}
+
+civic_weaponized_prejudice = {
+	modifier = {
+		rivalries_unity_produces_add = 10
+		
+		external_leader_pool_add = -10
+		pop_ethic_xenophobe_attraction_mult = 0.5
+	}
+}
+
+civic_naive_idealism = {
+	modifier = {
+		
+	}
+}
+
+civic_poor_crisis_management = {
+	modifier = {
+		country_war_exhaustion_mult = 0.25
+		
+	}
+}
+
+civic_militaristic_zeal = {
+
+	modifier = {
+		country_government_civic_points_add = 2
+		country_border_friction_mult = 0.25
+	}
+
+	triggered modifier = {
+		
+
+	}
+
+}
+
+civic_imperialist_hubris = { ##imperialist_ambitions
+	modifier = {
+		country_government_civic_points_add = 2
+		country_starbase_influence_cost_mult = -0.05
+		country_claim_influence_cost_mult = -0.05
+		diplomacy_cost_mult = 0.5
+		diplo_weight_mult = -0.20
+		# cannot join federations
+	}
+
+}

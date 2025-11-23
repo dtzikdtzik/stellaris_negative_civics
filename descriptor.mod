@@ -1,0 +1,10 @@
+version="4.1.7"
+tags={
+	"Balance"
+	"Fixes"
+	"Economy"
+	"Overhaul"
+	"Events"
+}
+name="challenging_civics"
+supported_version="v4.1.7"
